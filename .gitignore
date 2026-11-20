@@ -1,0 +1,5 @@
+# local database credentials (never commit real passwords)
+includes/db_config.local.php
+.env
+.DS_Store
+*.log
