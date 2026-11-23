@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <linearGradient id="skySnow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1b3b6f"/>
+      <stop offset="55%" stop-color="#4a7eb5"/>
+      <stop offset="100%" stop-color="#b9d6f2"/>
+    </linearGradient>
+    <linearGradient id="hillSnow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f4f9ff"/>
+      <stop offset="100%" stop-color="#cfe2f5"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#skySnow)"/>
+  <!-- Moon -->
+  <circle cx="485" cy="110" r="46" fill="#fff7d6"/>
+  <circle cx="502" cy="98" r="38" fill="#1b3b6f" opacity="0.22"/>
+  <!-- Distant mountains -->
+  <polygon points="0,380 120,210 250,380" fill="#325c8a"/>
+  <polygon points="180,380 340,185 510,380" fill="#2a4f7a"/>
+  <polygon points="390,380 520,235 600,380" fill="#3a6696"/>
+  <!-- Snow caps -->
+  <polygon points="120,210 88,258 112,250 126,262 152,258" fill="#eef6ff"/>
+  <polygon points="340,185 300,242 328,233 348,248 380,242" fill="#eef6ff"/>
+  <!-- Snowy hills -->
+  <ellipse cx="180" cy="510" rx="280" ry="150" fill="url(#hillSnow)"/>
+  <ellipse cx="470" cy="530" rx="260" ry="145" fill="#e5f1fc"/>
+  <!-- Workshop cabin -->
+  <rect x="215" y="345" width="170" height="125" rx="4" fill="#8b4513" stroke="#5a2d0c" stroke-width="4"/>
+  <polygon points="195,350 300,265 405,350" fill="#b22222" stroke="#7a1515" stroke-width="4"/>
+  <polygon points="195,350 300,265 405,350 392,360 300,285 208,360" fill="#ffffff"/>
+  <rect x="342" y="275" width="24" height="45" fill="#7a2e1d"/>
+  <!-- Warm glowing windows and door -->
+  <rect x="240" y="378" width="42" height="42" fill="#ffd966" stroke="#5a2d0c" stroke-width="3"/>
+  <line x1="261" y1="378" x2="261" y2="420" stroke="#5a2d0c" stroke-width="3"/>
+  <line x1="240" y1="399" x2="282" y2="399" stroke="#5a2d0c" stroke-width="3"/>
+  <rect x="310" y="395" width="46" height="75" fill="#6b3410" stroke="#472108" stroke-width="3"/>
+  <circle cx="346" cy="434" r="4" fill="#ffd966"/>
+  <!-- Pine trees -->
+  <polygon points="85,465 130,335 175,465" fill="#1e5631"/>
+  <polygon points="95,415 130,315 165,415" fill="#276e3f"/>
+  <rect x="122" y="465" width="16" height="32" fill="#5c3a21"/>
+  <polygon points="445,480 495,340 545,480" fill="#1e5631"/>
+  <polygon points="457,425 495,315 533,425" fill="#276e3f"/>
+  <rect x="487" y="480" width="16" height="34" fill="#5c3a21"/>
+  <!-- Snowflakes -->
+  <g fill="#ffffff" opacity="0.9">
+    <circle cx="55" cy="70" r="6"/><circle cx="145" cy="115" r="5"/><circle cx="235" cy="60" r="7"/>
+    <circle cx="330" cy="95" r="5"/><circle cx="405" cy="52" r="6"/><circle cx="550" cy="180" r="6"/>
+    <circle cx="70" cy="195" r="5"/><circle cx="195" cy="175" r="6"/><circle cx="425" cy="170" r="5"/>
+    <circle cx="110" cy="295" r="4"/><circle cx="545" cy="290" r="5"/><circle cx="300" cy="145" r="5"/>
+    <circle cx="45" cy="525" r="6"/><circle cx="290" cy="540" r="5"/><circle cx="420" cy="555" r="6"/>
+  </g>
+</svg>

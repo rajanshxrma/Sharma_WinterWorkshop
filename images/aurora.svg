@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#09152b"/>
+      <stop offset="60%" stop-color="#143252"/>
+      <stop offset="100%" stop-color="#1e4d6b"/>
+    </linearGradient>
+    <linearGradient id="auroraRibbon1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2ee59d" stop-opacity="0.15"/>
+      <stop offset="45%" stop-color="#2ee59d" stop-opacity="0.85"/>
+      <stop offset="80%" stop-color="#48cae4" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#9b5de5" stop-opacity="0.25"/>
+    </linearGradient>
+    <linearGradient id="auroraRibbon2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#72efdd" stop-opacity="0.2"/>
+      <stop offset="50%" stop-color="#80ffdb" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#b5179e" stop-opacity="0.35"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#nightSky)"/>
+  <!-- Stars -->
+  <g fill="#ffffff">
+    <circle cx="55" cy="55" r="3"/><circle cx="135" cy="80" r="2.5"/><circle cx="245" cy="45" r="3.5"/>
+    <circle cx="360" cy="65" r="2.5"/><circle cx="470" cy="48" r="3"/><circle cx="555" cy="95" r="3"/>
+    <circle cx="95" cy="145" r="2"/><circle cx="315" cy="125" r="3"/><circle cx="515" cy="160" r="2.5"/>
+  </g>
+  <!-- Aurora waves -->
+  <path d="M-20,210 C110,90 230,270 360,155 C450,80 530,180 620,115 L620,225 C515,295 445,190 355,260 C225,360 110,205 -20,305 Z" fill="url(#auroraRibbon1)"/>
+  <path d="M-20,285 C135,195 265,330 410,225 C490,170 555,220 620,185 L620,275 C545,320 475,275 395,325 C260,410 135,285 -20,355 Z" fill="url(#auroraRibbon2)"/>
+  <!-- Arctic mountain range -->
+  <polygon points="0,435 110,260 235,435" fill="#17304d"/>
+  <polygon points="165,435 320,225 475,435" fill="#1d3c5e"/>
+  <polygon points="395,435 510,275 600,435" fill="#152b45"/>
+  <polygon points="320,225 282,285 316,274 332,290 360,282" fill="#a8dadc"/>
+  <!-- Frozen lake and reflections -->
+  <rect x="0" y="435" width="600" height="165" fill="#163b54"/>
+  <ellipse cx="300" cy="495" rx="220" ry="26" fill="#2ee59d" opacity="0.28"/>
+  <ellipse cx="320" cy="542" rx="165" ry="18" fill="#48cae4" opacity="0.25"/>
+  <!-- Snowbank foreground -->
+  <path d="M0,455 Q120,425 215,470 L0,490 Z" fill="#dbeeff"/>
+  <path d="M600,455 Q475,425 385,475 L600,500 Z" fill="#cfe6fa"/>
+  <!-- Foreground evergreen silhouettes -->
+  <polygon points="45,565 85,430 125,565" fill="#0d2930"/>
+  <polygon points="485,575 530,425 575,575" fill="#0d2930"/>
+</svg>
