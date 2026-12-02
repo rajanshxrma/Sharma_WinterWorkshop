@@ -122,7 +122,14 @@ function canMoveTile(tileIndex, emptyIndex, size) {
     if (tileIndex < 0 || tileIndex >= size * size || tileIndex === emptyIndex) {
         return false;
     }
-    return Math.abs(tileIndex - emptyIndex) === 1 || Math.abs(tileIndex - emptyIndex) === size;
+    const tileRow = Math.floor(tileIndex / size);
+    const tileCol = tileIndex % size;
+    const emptyRow = Math.floor(emptyIndex / size);
+    const emptyCol = emptyIndex % size;
+
+    const sameRowAdjacent = tileRow === emptyRow && Math.abs(tileCol - emptyCol) === 1;
+    const sameColAdjacent = tileCol === emptyCol && Math.abs(tileRow - emptyRow) === 1;
+    return sameRowAdjacent || sameColAdjacent;
 }
 
 function generateRunToken() {
@@ -397,6 +404,14 @@ function updateHud() {
 }
 
 function getTilePixelSize(size) {
+    const isNarrow = typeof window !== "undefined" && window.innerWidth <= 540;
+    if (isNarrow) {
+        if (size === 3) return 88;
+        if (size === 4) return 68;
+        if (size === 6) return 46;
+        if (size === 8) return 38;
+        return 34;
+    }
     if (size === 3) return 108;
     if (size === 4) return 86;
     if (size === 6) return 60;
