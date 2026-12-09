@@ -584,6 +584,13 @@ function getApiQuerySuffix() {
     return simulateDbDownCheckbox && simulateDbDownCheckbox.checked ? "?simulate_db_down=1" : "";
 }
 
+function getJsonPostHeaders() {
+    const token = (window.WORKSHOP_USER && window.WORKSHOP_USER.csrfToken) ? window.WORKSHOP_USER.csrfToken : "";
+    return {
+        "Content-Type": "application/json",
+        "X-CSRF-Token": token
+    };
+}
 
 async function finishRun() {
     if (gameState.runSaved) {
@@ -623,7 +630,7 @@ async function finishRun() {
     try {
         const resp = await fetch("api/save_session.php" + getApiQuerySuffix(), {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: getJsonPostHeaders(),
             body: JSON.stringify({
                 run_token: gameState.runToken,
                 board_size: gameState.size,
@@ -730,7 +737,7 @@ async function requestPowerup(powerupType) {
         try {
             const resp = await fetch("api/use_powerup.php" + getApiQuerySuffix(), {
                 method: "POST",
-                headers: { "Content-Type": "application/json" },
+                headers: getJsonPostHeaders(),
                 body: JSON.stringify({
                     type: powerupType,
                     board_size: gameState.size,
@@ -846,7 +853,7 @@ async function saveThemePreference() {
     try {
         const resp = await fetch("api/update_theme.php" + getApiQuerySuffix(), {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: getJsonPostHeaders(),
             body: JSON.stringify({
                 theme_mode: gameState.themeMode,
                 festive_theme: gameState.festiveThemePref

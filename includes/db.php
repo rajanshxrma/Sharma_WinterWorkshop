@@ -61,3 +61,30 @@ function read_json_body() {
     return $decoded;
 }
 
+function get_csrf_token() {
+    if (empty($_SESSION['csrf_token']) || !is_string($_SESSION['csrf_token'])) {
+        $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+    }
+    return $_SESSION['csrf_token'];
+}
+
+function verify_csrf_token($provided) {
+    if (empty($_SESSION['csrf_token']) || !is_string($provided) || $provided === '') {
+        return false;
+    }
+    return hash_equals($_SESSION['csrf_token'], $provided);
+}
+
+function require_api_csrf($data = null) {
+    $token = $_SERVER['HTTP_X_CSRF_TOKEN'] ?? '';
+    if ($token === '' && is_array($data) && isset($data['csrf_token']) && is_string($data['csrf_token'])) {
+        $token = $data['csrf_token'];
+    }
+    if (!verify_csrf_token($token)) {
+        send_json(403, [
+            'ok' => false,
+            'code' => 'CSRF_INVALID',
+            'message' => 'Missing or invalid CSRF token. Reload the page and try again.'
+        ]);
+    }
+}

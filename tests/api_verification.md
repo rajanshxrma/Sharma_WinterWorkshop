@@ -31,7 +31,8 @@ Verified against `https://codd.cs.gsu.edu/~rsharma30/Sharma_WinterWorkshop/`:
 - Direct config protection: `GET /includes/db_config.local.php` -> HTTP `403 Forbidden`.
 - Auth protection: unauthenticated `POST /api/save_session.php` -> HTTP `401 AUTH_REQUIRED`.
 - Malformed JSON: `POST /api/save_session.php` with `{broken json` -> HTTP `400 INVALID_JSON`.
-- Invalid score: `POST /api/save_session.php` with `"moves": -5` -> HTTP `422 VALIDATION_ERROR`, MySQL row count unchanged.
+- Request-forgery protection: authenticated `POST /api/save_session.php` without `X-CSRF-Token` -> HTTP `403 CSRF_INVALID`, MySQL row count unchanged.
+- Invalid score: `POST /api/save_session.php` with valid `X-CSRF-Token` and `"moves": -5` -> HTTP `422 VALIDATION_ERROR`, MySQL row count unchanged.
 - Normal MySQL write + transaction: 3 completed runs (`Snowfall` 34 moves / 41s, `Aurora` 38 moves / 49s, `Gift Glow` 32 moves / 37s) -> HTTP `201 Created`; `magic_tokens` incremented from `2` to `5`; `story_chapter` advanced `0 -> 3`; `user_gifts` unlocked `First Solve`, `Speed Finisher`, and `Three-Mode Explorer` with zero duplicates on repeated solves.
 - Duplicate run protection: re-sending `run_token: "seed_run_snowfall_1"` -> HTTP `409 DUPLICATE_RUN`, rolled back cleanly, zero duplicate row created.
 - Story premature access: `GET /api/story_access.php?chapter=4` while `story_chapter = 3` -> HTTP `403 CHAPTER_LOCKED`, `story_chapter` unchanged in MySQL. `GET /api/story_access.php?chapter=1` -> HTTP `200 OK`.

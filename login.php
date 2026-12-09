@@ -14,7 +14,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $usernameValue = trim($_POST['username'] ?? '');
     $password = $_POST['password'] ?? '';
 
-    if ($usernameValue === '' || $password === '') {
+    if (!verify_csrf_token($_POST['csrf_token'] ?? '')) {
+        $error = 'Invalid form token. Reload the page and try again.';
+    } elseif ($usernameValue === '' || $password === '') {
         $error = 'Enter both your username and password.';
     } else {
         try {
@@ -31,6 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 session_regenerate_id(true);
                 $_SESSION['user_id'] = (int)$user['id'];
                 $_SESSION['username'] = $user['username'];
+                $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
                 header('Location: index.php');
                 exit;
             } else {
@@ -41,6 +44,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 }
+$csrfToken = get_csrf_token();
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -68,6 +72,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <?php endif; ?>
 
             <form method="post" action="login.php">
+                <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8'); ?>">
                 <div class="form-group">
                     <label for="username">Username</label>
                     <input type="text" id="username" name="username" required maxlength="50" value="<?php echo htmlspecialchars($usernameValue, ENT_QUOTES, 'UTF-8'); ?>">

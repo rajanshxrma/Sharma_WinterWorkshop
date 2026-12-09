@@ -14,6 +14,7 @@ $data = read_json_body();
 if ($data === null) {
     send_json(400, ['ok' => false, 'code' => 'INVALID_JSON', 'message' => 'Request body must be valid JSON.']);
 }
+require_api_csrf($data);
 
 $themeMode = $data['theme_mode'] ?? '';
 $festiveTheme = $data['festive_theme'] ?? '';

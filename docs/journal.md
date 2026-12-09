@@ -33,6 +33,18 @@ Solo Project - Version 1: Santa's Workshop (Undergraduate Track)
   - `api/story_access.php`: rejects locked chapter access (`403 CHAPTER_LOCKED`) while leaving `story_chapter` unchanged.
   - `api/get_leaderboard.php`: returns deterministically ranked rows (`moves ASC, duration_sec ASC, created_at ASC`), honest filtered analytics, and clean `503 DB_UNAVAILABLE` visit-only fallback when simulating a DB outage.
 
+## Sprint 4 (Dec 3 - Dec 9, 2026) - Request-Forgery Hardening, Final Verification, and Reflection
+- Security improvement from Project 2 review feedback:
+  - Added session-backed CSRF protection (`get_csrf_token`, `verify_csrf_token`, and `require_api_csrf` in `includes/db.php`) across `login.php`, `register.php`, `logout.php`, `api/save_session.php`, `api/use_powerup.php`, and `api/update_theme.php`.
+  - State-changing JSON `POST` calls now send `X-CSRF-Token` from `window.WORKSHOP_USER.csrfToken`, and forged or missing tokens return HTTP `403 CSRF_INVALID` without modifying MySQL rows.
+  - Changed `logout.php` from a `GET` link to a `POST` form with `csrf_token` so cross-site image or link tags cannot force a sign-out.
+- Reflection and learning growth:
+  - Building a multi-size puzzle connected to PHP and MySQL showed me why state ownership has to stay strict. Early on I tried letting UI helpers adjust difficulty labels directly, which made resets confusing; moving adaptation exclusively behind `finishRun()` and reading recent completed sessions from MySQL kept abandoned runs from skewing difficulty.
+  - Testing directly on Codd over SSH and the MySQL CLI also caught practical details local previews hide, including Apache's `Content-Security-Policy` headers (which require local SVGs and styles rather than external CDNs) and transaction row locking (`SELECT ... FOR UPDATE`) when spending magic tokens.
+- Assistance attribution and verification:
+  - Course Project 3 specification on Codd, PHP Manual (`mysqli`, `begin_transaction`, `password_hash`, `hash_equals`, `random_bytes`), and MDN Web Docs (`CSS Grid`, `fetch`, `AudioContext`, `prefers-reduced-motion`).
+  - Used AI coding assistance to brainstorm Web Audio oscillator note frequencies and review MySQL transaction and CSRF edge cases; I wrote, ran, and manually verified all SQL tables, PHP endpoints, and JavaScript test suites (`node tests/run_js_tests.js`) directly on Codd.
+
 ## Known Limitations and Fragile Area (Q12 D5)
 - Fragile area: `js/puzzle.js` currently combines pure puzzle rules, Web Audio synthesis, DOM rendering, and API `fetch` calls in one file, and `findBestHintTileIndex()` uses a 1-step Manhattan-distance greedy heuristic rather than multi-step search.
 - Ordered refactor plan:

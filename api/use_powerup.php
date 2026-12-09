@@ -14,6 +14,7 @@ $data = read_json_body();
 if ($data === null) {
     send_json(400, ['ok' => false, 'code' => 'INVALID_JSON', 'message' => 'Request body must be valid JSON.']);
 }
+require_api_csrf($data);
 
 $type = $data['type'] ?? '';
 $boardSize = isset($data['board_size']) && is_int($data['board_size']) ? $data['board_size'] : 4;

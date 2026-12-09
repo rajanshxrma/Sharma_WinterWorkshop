@@ -15,7 +15,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $password = $_POST['password'] ?? '';
     $confirm = $_POST['confirm_password'] ?? '';
 
-    if (!preg_match('/^[A-Za-z0-9_]{3,30}$/', $usernameValue)) {
+    if (!verify_csrf_token($_POST['csrf_token'] ?? '')) {
+        $error = 'Invalid form token. Reload the page and try again.';
+    } elseif (!preg_match('/^[A-Za-z0-9_]{3,30}$/', $usernameValue)) {
         $error = 'Username must be 3 to 30 letters, numbers, or underscores.';
     } elseif (strlen($password) < 6) {
         $error = 'Password must be at least 6 characters long.';
@@ -45,6 +47,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 session_regenerate_id(true);
                 $_SESSION['user_id'] = $newUserId;
                 $_SESSION['username'] = $usernameValue;
+                $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
                 header('Location: index.php');
                 exit;
             }
@@ -53,6 +56,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 }
+$csrfToken = get_csrf_token();
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -80,6 +84,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <?php endif; ?>
 
             <form method="post" action="register.php">
+                <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8'); ?>">
                 <div class="form-group">
                     <label for="username">Username (3-30 chars)</label>
                     <input type="text" id="username" name="username" required maxlength="30" value="<?php echo htmlspecialchars($usernameValue, ENT_QUOTES, 'UTF-8'); ?>">

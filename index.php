@@ -1,7 +1,9 @@
 <?php
 session_start();
+require_once __DIR__ . '/includes/db.php';
 $loggedIn = isset($_SESSION['user_id']) && isset($_SESSION['username']);
 $currentUsername = $loggedIn ? $_SESSION['username'] : '';
+$csrfToken = get_csrf_token();
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -24,7 +26,10 @@ $currentUsername = $loggedIn ? $_SESSION['username'] : '';
                 <a class="nav-link active" href="index.php">Play Workshop</a>
                 <?php if ($loggedIn): ?>
                     <span class="subtitle">Signed in as <strong><?php echo htmlspecialchars($currentUsername, ENT_QUOTES, 'UTF-8'); ?></strong></span>
-                    <a class="nav-link" href="logout.php">Log Out</a>
+                    <form method="post" action="logout.php" class="inline-form">
+                        <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8'); ?>">
+                        <button type="submit" class="nav-link">Log Out</button>
+                    </form>
                 <?php else: ?>
                     <a class="nav-link" href="login.php">Log In</a>
                     <a class="nav-link" href="register.php">Register</a>
@@ -218,7 +223,8 @@ $currentUsername = $loggedIn ? $_SESSION['username'] : '';
     <script>
         window.WORKSHOP_USER = {
             loggedIn: <?php echo $loggedIn ? 'true' : 'false'; ?>,
-            username: <?php echo json_encode($currentUsername); ?>
+            username: <?php echo json_encode($currentUsername); ?>,
+            csrfToken: <?php echo json_encode($csrfToken); ?>
         };
     </script>
     <script src="js/puzzle.js"></script>
