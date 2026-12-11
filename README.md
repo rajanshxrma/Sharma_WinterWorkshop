@@ -33,22 +33,22 @@ speaker: rajan sharma (undergraduate - csc 4370, solo implementation)
 
 | Topic | Question | Source / Evidence | Timestamp |
 | --- | --- | --- | --- |
-| Q1 Puzzle logic | CQ1-U | `js/puzzle.js` (`canMoveTile`, `strategicRowColShuffle`), `tests/run_js_tests.js` | `[TBD]` |
-| Q2 Data flow | CQ2-U | `js/puzzle.js` (`finishRun`), `api/save_session.php`, DevTools Network | `[TBD]` |
-| Q3 Persistence | CQ3-U | `sql/schema.sql`, `includes/db.php`, Codd MySQL CLI | `[TBD]` |
-| Q4 Validation | CQ4-U | `includes/db.php` (`require_api_csrf`), `api/save_session.php`, `tests/api_verification.md` | `[TBD]` |
-| Q5 Accessibility | CQ5-U | `index.php`, `css/style.css`, `js/puzzle.js` (`handleArrowKeys`) | `[TBD]` |
-| Q6 Responsive | CQ6-U | `css/style.css`, `js/puzzle.js` (`getTilePixelSize`), `docs/journal.md` | `[TBD]` |
-| Q7 Planning | CQ7-U | `docs/journal.md` (Sprints 1 to 4) | `[TBD]` |
-| Q8 Iteration | CQ8-U | `git log -p`, `tests/run_js_tests.js` | `[TBD]` |
-| Q9 Process | CQ9-U | `docs/journal.md`, solo review and Codd test checks | `[TBD]` |
-| Q10 Architecture | CQ10-U | `js/puzzle.js` (`computeAdaptiveDifficulty`, `resetCurrentBoard`) | `[TBD]` |
-| Q11 Release | CQ11-U | `README.md`, `includes/db_config.example.php`, Codd live URL | `[TBD]` |
-| Q12 D1 | Full trace | `index.php` -> `js/puzzle.js` -> `api/save_session.php` -> Codd MySQL | `[TBD]` |
-| Q12 D2 | Bug fix | `canMoveTile` row-wrap bug commit vs fix commit + `tests/run_js_tests.js` | `[TBD]` |
-| Q12 D3 | Trade-off | `strategicRowColShuffle` vs Fisher-Yates parity check (`docs/journal.md`) | `[TBD]` |
-| Q12 D4 | Integrity | `api/save_session.php` (`403`/`422`/`409`), `api/use_powerup.php` (`409`) | `[TBD]` |
-| Q12 D5 | Refactor | `js/puzzle.js` split + bounded search hint plan (`docs/journal.md`) | `[TBD]` |
+| Q1 Puzzle logic | CQ1-U | `js/puzzle.js` (`canMoveTile`, `strategicRowColShuffle`), `tests/run_js_tests.js` | `[06:23]` |
+| Q2 Data flow | CQ2-U | `js/puzzle.js` (`finishRun`), `api/save_session.php`, DevTools Network | `[12:05]` |
+| Q3 Persistence | CQ3-U | `sql/schema.sql`, `includes/db.php`, Codd MySQL CLI | `[15:20]` |
+| Q4 Validation | CQ4-U | `includes/db.php` (`require_api_csrf`), `api/save_session.php`, `tests/api_verification.md` | `[17:01]` |
+| Q5 Accessibility | CQ5-U | `index.php`, `css/style.css`, `js/puzzle.js` (`handleArrowKeys`) | `[03:16]` |
+| Q6 Responsive | CQ6-U | `css/style.css`, `js/puzzle.js` (`getTilePixelSize`), `docs/journal.md` | `[04:42]` |
+| Q7 Planning | CQ7-U | `docs/journal.md` (Sprints 1 to 4) | `[00:34]` |
+| Q8 Iteration | CQ8-U | `git log -p`, `tests/run_js_tests.js` | `[18:11]` |
+| Q9 Process | CQ9-U | `docs/journal.md`, solo review and Codd test checks | `[01:12]` |
+| Q10 Architecture | CQ10-U | `js/puzzle.js` (`computeAdaptiveDifficulty`, `resetCurrentBoard`) | `[02:19]` |
+| Q11 Release | CQ11-U | `README.md`, `includes/db_config.example.php`, Codd live URL | `[21:44]` |
+| Q12 D1 | Full trace | `index.php` -> `js/puzzle.js` -> `api/save_session.php` -> Codd MySQL | `[12:05]` |
+| Q12 D2 | Bug fix | `canMoveTile` row-wrap bug commit vs fix commit + `tests/run_js_tests.js` | `[18:11]` |
+| Q12 D3 | Trade-off | `strategicRowColShuffle` vs Fisher-Yates parity check (`docs/journal.md`) | `[19:56]` |
+| Q12 D4 | Integrity | `api/save_session.php` (`403`/`422`/`409`), `api/use_powerup.php` (`409`) | `[17:01]` |
+| Q12 D5 | Refactor | `js/puzzle.js` split + bounded search hint plan (`docs/journal.md`) | `[20:47]` |
 
 ## known limitations
 - guest play without signing in keeps runs local to the current visit; signing in is required to write sessions, gifts, tokens, and story chapters to mysql
